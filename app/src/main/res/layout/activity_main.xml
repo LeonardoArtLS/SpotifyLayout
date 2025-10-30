@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/material_dynamic_neutral10"
+    android:backgroundTintMode="add"
+    android:foregroundTint="#FFFFFF"
+    android:visibility="visible"
+    tools:context=".MainActivity"
+    tools:visibility="visible">
+
+    <LinearLayout
+        android:id="@+id/NavContainer"
+        android:layout_width="0dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="61dp"
+        android:layout_marginEnd="24dp"
+        android:foregroundGravity="center"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.555"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btnMenu"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/seta_menu"
+            app:tint="#F4F0F0" />
+
+        <TextView
+            android:id="@+id/PlaylistText"
+            android:layout_width="230dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="PLAYING FROM PLAYLIST"
+            android:textAlignment="center"
+            android:textAllCaps="true"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <ImageButton
+            android:id="@+id/btnPlaylist"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:backgroundTint="#00000000"
+            android:contentDescription="botao_playlist"
+            android:scaleType="centerInside"
+            android:scaleX="2.5"
+            android:scaleY="2"
+            app:srcCompat="@drawable/btn_playlist"
+            app:tint="#FFFFFF" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/MusicViewContainer"
+        android:layout_width="360dp"
+        android:layout_height="360dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/NavContainer">
+
+        <ImageView
+            android:id="@+id/musicPhotoBorder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:srcCompat="@color/white" />
+
+        <ImageView
+            android:id="@+id/musicPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:layout_margin="10dp"
+            tools:srcCompat="@drawable/music_photo" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/InfoContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/MusicViewContainer"
+        app:layout_wrapBehaviorInParent="horizontal_only">
+
+        <ImageButton
+            android:id="@+id/btnLike"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:backgroundTint="#00FFFFFF"
+            android:scaleType="centerInside"
+            android:scaleX="2"
+            android:scaleY="2"
+            android:contentDescription="botao_like"
+            app:tint="#FFFCFC"
+            app:srcCompat="@android:drawable/ic_menu_add" />
+
+        <LinearLayout
+            android:id="@+id/TitleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/artistText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Artist"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/songText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Song title"
+                android:textAlignment="center"
+                android:textSize="18sp"
+                tools:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnInfo"
+            android:layout_width="40dp"
+            android:layout_height="45dp"
+            android:backgroundTint="#00FFFFFF"
+            android:scaleType="centerInside"
+            android:scaleX="2"
+            android:scaleY="2"
+            android:contentDescription="botao_info"
+            app:tint="#FFFFFF"
+            app:srcCompat="@drawable/btn_info" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/MusicBarContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="30dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/InfoContainer">
+
+        <TextView
+            android:id="@+id/timeMusic"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0:37"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp" />
+
+        <SeekBar
+            android:id="@+id/musicBar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:progress="20"
+            android:progressTint="#FFFFFF"
+            android:secondaryProgressTint="#FFFFFF"
+            android:thumbTint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/timeEnd"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="4:07"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/playContainer"
+        android:layout_width="0dp"
+        android:layout_height="106dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/MusicBarContainer">
+
+        <ImageButton
+            android:id="@+id/btnRandom"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00FFFFFF"
+            android:scaleType="centerInside"
+            android:scaleX="2"
+            android:scaleY="2"
+            android:contentDescription="botao_random"
+            app:tint="#FFFCFC"
+            app:srcCompat="@drawable/btn_random" />
+
+        <ImageButton
+            android:id="@+id/btnReturn"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00FFFFFF"
+            android:rotationY="179"
+            android:scaleType="centerInside"
+            android:scaleX="1.2"
+            android:scaleY="1.2"
+            android:contentDescription="botao_return"
+            app:tint="#FFFCFC"
+            app:srcCompat="@drawable/btn_next" />
+
+        <ImageButton
+            android:id="@+id/btnPlay"
+            android:layout_width="91dp"
+            android:layout_height="75dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00FFFFFF"
+            android:contentDescription="botao_play"
+            android:scaleType="centerInside"
+            android:scaleX="2"
+            android:scaleY="2"
+            app:srcCompat="@drawable/btn_play"
+            app:tint="#FFFCFC" />
+
+        <ImageButton
+            android:id="@+id/btnNext"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00FFFFFF"
+            android:scaleType="centerInside"
+            android:scaleX="1.2"
+            android:contentDescription="botao_next"
+            app:tint="#FFFFFF"
+            app:srcCompat="@drawable/btn_next" />
+
+        <ImageButton
+            android:id="@+id/btnLooping"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00FFFFFF"
+            android:scaleType="centerInside"
+            android:scaleX="2"
+            android:scaleY="2"
+            android:contentDescription="botao_looping"
+            app:tint="#FFFCFC"
+            app:srcCompat="@drawable/btn_loop" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/logoContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/playContainer">
+
+        <ImageView
+            android:id="@+id/logoSpotify"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginEnd="10dp"
+            app:srcCompat="@drawable/btn_spotify" />
+
+        <TextView
+            android:id="@+id/SpotifyText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="SPOTIFY"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
